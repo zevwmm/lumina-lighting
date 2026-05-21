@@ -172,11 +172,12 @@
     .reveal.in{opacity:1;transform:translateY(0)}
 
     /* ════ HERO ══════════════════════════════════════════════════ */
-    #hero{min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 5rem;position:relative;overflow:hidden}
-
-    /* Ambient glow */
-    .hero-glow{position:absolute;width:800px;height:800px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 65%);pointer-events:none;animation:breathe 9s ease-in-out infinite}
-    @keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.1);opacity:1}}
+    #hero{
+      min-height:100dvh;
+      display:flex;align-items:stretch;
+      padding-top:64px; /* navbar height */
+      position:relative;overflow:hidden;
+    }
 
     /* Grid texture */
     .hero-grid{position:absolute;inset:0;pointer-events:none;opacity:.038;background-image:linear-gradient(var(--text) 1px,transparent 1px),linear-gradient(90deg,var(--text) 1px,transparent 1px);background-size:80px 80px}
@@ -188,35 +189,87 @@
     /* Corner bracket accents */
     .corner-accent{position:absolute;width:56px;height:56px;pointer-events:none;opacity:.16}
     .corner-accent.tl{top:80px;left:40px;border-top:1px solid var(--accent);border-left:1px solid var(--accent)}
-    .corner-accent.tr{top:80px;right:40px;border-top:1px solid var(--accent);border-right:1px solid var(--accent)}
     .corner-accent.bl{bottom:60px;left:40px;border-bottom:1px solid var(--accent);border-left:1px solid var(--accent)}
-    .corner-accent.br{bottom:60px;right:40px;border-bottom:1px solid var(--accent);border-right:1px solid var(--accent)}
     @media(max-width:640px){.corner-accent{display:none}}
 
-    /* Vertical ruler lines */
-    .ruler-line{position:absolute;top:80px;bottom:80px;width:1px;pointer-events:none;opacity:.055;background:linear-gradient(to bottom,transparent,var(--text) 20%,var(--text) 80%,transparent)}
-    .ruler-line.left{left:8%}.ruler-line.right{right:8%}
-
-    .hero-content{position:relative;z-index:10;max-width:900px;width:100%}
-
-    /* ── Hero product lamp illustration ── */
-    .hero-product{
-      margin-top:3.5rem;
+    /* ── Left column: text ── */
+    .hero-left{
+      flex:1;min-width:0;
+      display:flex;flex-direction:column;justify-content:center;
+      padding:4rem 3rem 4rem 5rem;
       position:relative;z-index:10;
-      display:flex;align-items:center;justify-content:center;
-      animation:float-lamp 6.5s ease-in-out infinite;
     }
-    @keyframes float-lamp{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+    @media(max-width:1024px){.hero-left{padding:3.5rem 2.5rem 3.5rem 2.5rem}}
+    @media(max-width:768px){.hero-left{padding:3rem 1.5rem 2rem;text-align:center;align-items:center}}
 
-    /* ── Ghost LUMINA text at hero bottom ── */
-    .hero-ghost-text{
-      position:absolute;bottom:-2rem;left:0;right:0;
-      font-family:'Syne',sans-serif;
-      font-size:clamp(4.5rem,19vw,17rem);
-      font-weight:800;line-height:.85;letter-spacing:-.05em;
-      text-align:center;color:var(--text);
-      opacity:.032;pointer-events:none;user-select:none;white-space:nowrap;
+    /* ── Right column: visual ── */
+    .hero-right{
+      width:48%;flex-shrink:0;
+      position:relative;overflow:hidden;
+      display:flex;align-items:center;justify-content:center;
     }
+    @media(max-width:768px){.hero-right{display:none}}
+
+    /* Right column subtle bg gradient */
+    .hero-right::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse 80% 80% at 50% 50%, color-mix(in srgb,var(--accent) 10%,transparent) 0%, transparent 70%);
+      pointer-events:none;
+    }
+
+    /* Vertical separator line on right edge of left column */
+    .hero-divider{
+      position:absolute;top:80px;bottom:80px;
+      width:1px;right:0;
+      background:linear-gradient(to bottom,transparent,var(--border) 20%,var(--border) 80%,transparent);
+      pointer-events:none;z-index:11;
+    }
+    @media(max-width:768px){.hero-divider{display:none}}
+
+    /* Floating lamp visual */
+    .hero-lamp{
+      position:relative;z-index:10;
+      animation:float-lamp 7s ease-in-out infinite;
+    }
+    @keyframes float-lamp{0%,100%{transform:translateY(0)}50%{transform:translateY(-18px)}}
+
+    /* Ambient glow (right side) */
+    .hero-glow{
+      position:absolute;width:500px;height:500px;
+      top:50%;left:50%;transform:translate(-50%,-50%);
+      border-radius:50%;
+      background:radial-gradient(circle,var(--glow) 0%,transparent 65%);
+      pointer-events:none;
+      animation:breathe 9s ease-in-out infinite;
+    }
+    @keyframes breathe{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.8}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1}}
+
+    /* Floating spec chips on right side */
+    .spec-chip{
+      position:absolute;z-index:12;
+      display:flex;align-items:center;gap:.5rem;
+      padding:.45rem .85rem;border-radius:9999px;
+      border:1px solid var(--border);
+      background:color-mix(in srgb,var(--surface) 90%,transparent);
+      backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+      font-size:.75rem;color:var(--text);font-weight:500;
+      white-space:nowrap;
+      animation:chip-float 5s ease-in-out infinite;
+    }
+    .spec-chip .chip-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+    @keyframes chip-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    /* Mini stat row in hero left */
+    .hero-stats{
+      display:flex;align-items:center;gap:1.5rem;
+      margin-top:2.5rem;flex-wrap:wrap;
+    }
+    @media(max-width:768px){.hero-stats{justify-content:center}}
+    .hero-stat{display:flex;flex-direction:column;gap:.1rem}
+    .hero-stat strong{font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:800;color:var(--text);letter-spacing:-.03em}
+    .hero-stat span{font-size:.72rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+    .hero-stat-div{width:1px;height:28px;background:var(--border)}
+    @media(max-width:480px){.hero-stat-div{display:none}}
 
     /* ════ STATS STRIP ════════════════════════════════════════════ */
     #stats{padding:1.5rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--surface)}
@@ -378,7 +431,8 @@
     @media(prefers-reduced-motion:reduce){
       .reveal{opacity:1;transform:none;transition:none}
       ::view-transition-new(root),::view-transition-old(root){animation:none}
-      .hero-glow,.hero-product{animation:none}
+      .hero-glow,.hero-lamp{animation:none}
+      .spec-chip{animation:none}
       body::before{display:none}
     }
   </style>
@@ -443,35 +497,30 @@
 
 <!-- ═══════════════ HERO ═══════════════ -->
 <section id="hero" aria-label="Hero">
-  <div class="hero-grid"  aria-hidden="true"></div>
-  <div class="hero-glow"  aria-hidden="true"></div>
-  <div class="ruler-line left"  aria-hidden="true"></div>
-  <div class="ruler-line right" aria-hidden="true"></div>
-  <div class="corner-accent tl" aria-hidden="true"></div>
-  <div class="corner-accent tr" aria-hidden="true"></div>
-  <div class="corner-accent bl" aria-hidden="true"></div>
-  <div class="corner-accent br" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
   <div id="dust-container" aria-hidden="true"></div>
+  <div class="corner-accent tl" aria-hidden="true"></div>
+  <div class="corner-accent bl" aria-hidden="true"></div>
 
-  <!-- Ghost LUMINA watermark -->
-  <div class="hero-ghost-text" aria-hidden="true">LUMINA</div>
+  <!-- LEFT: text column -->
+  <div class="hero-left">
+    <div class="hero-divider" aria-hidden="true"></div>
 
-  <div class="hero-content">
-    <div class="pill reveal" style="margin:0 auto 1.75rem;width:fit-content">
+    <div class="pill reveal" style="width:fit-content;margin-bottom:1.75rem">
       <span class="pill-dot"></span>Smart Lighting · Now Available
     </div>
 
     <h1 id="hero-heading" class="reveal"
-        style="font-size:clamp(3rem,9vw,7.5rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:1.5rem">
+        style="font-size:clamp(2.8rem,5.5vw,6rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:1.5rem;max-width:580px">
       Light that<br/>
       <em style="font-style:normal;color:var(--accent)">feels alive.</em>
     </h1>
 
-    <p class="reveal" style="font-size:clamp(.95rem,1.8vw,1.1rem);color:var(--muted);max-width:520px;margin:0 auto 2.5rem;line-height:1.75;transition-delay:.08s">
+    <p class="reveal" style="font-size:clamp(.9rem,1.4vw,1.05rem);color:var(--muted);max-width:440px;line-height:1.78;margin-bottom:2.5rem;transition-delay:.08s">
       LUMINA crafts cinematic lighting systems for spaces that refuse to be ordinary — warm, intelligent, and unforgettable.
     </p>
 
-    <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1rem;transition-delay:.16s">
+    <div class="reveal" style="display:flex;flex-wrap:wrap;align-items:center;gap:1rem;transition-delay:.16s">
       <a href="#products" class="btn-primary magnetic" style="font-size:.95rem;padding:.8rem 1.85rem">
         Explore Collection
         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -481,43 +530,94 @@
       <a href="#features" class="btn-ghost magnetic" style="font-size:.95rem">See How It Works</a>
     </div>
 
-    <!-- Hero product illustration (fills vertical gap) -->
-    <div class="hero-product reveal" style="transition-delay:.28s" aria-label="LUMINA Arc lamp illustration">
-      <svg width="220" height="200" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- Ambient glow rings -->
-        <ellipse cx="148" cy="44" rx="52" ry="52" fill="var(--accent)" opacity=".07"/>
-        <ellipse cx="148" cy="44" rx="36" ry="36" fill="var(--accent)" opacity=".1"/>
-        <!-- Lamp head -->
-        <circle cx="148" cy="44" r="20" fill="var(--accent)" opacity=".92"/>
-        <!-- Inner bright spot -->
-        <circle cx="148" cy="44" r="9" fill="white" opacity=".6"/>
-        <!-- Arc stem -->
-        <path d="M 48 192 C 48 192 48 80 148 44" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <!-- Base plate -->
-        <rect x="28" y="192" width="40" height="6" rx="3" fill="var(--accent)" opacity=".45"/>
-        <rect x="22" y="198" width="52" height="4" rx="2" fill="var(--accent)" opacity=".25"/>
-        <!-- Light beam (cone) -->
-        <path d="M 140 58 L 90 180 L 206 180 Z" fill="var(--accent)" opacity=".04"/>
-        <path d="M 142 60 L 96 175 L 200 175 Z" fill="var(--accent)" opacity=".04"/>
-        <!-- Spec labels floating -->
-        <g opacity=".55">
-          <line x1="60" y1="110" x2="35" y2="110" stroke="var(--muted)" stroke-width=".8"/>
-          <text x="32" y="108" text-anchor="end" fill="var(--muted)" font-family="Space Grotesk,sans-serif" font-size="9">Warm white</text>
-          <text x="32" y="118" text-anchor="end" fill="var(--accent)" font-family="Space Grotesk,sans-serif" font-size="8">2700K – 4000K</text>
-        </g>
-        <g opacity=".55">
-          <line x1="155" y1="90" x2="180" y2="90" stroke="var(--muted)" stroke-width=".8"/>
-          <text x="183" y="88" fill="var(--muted)" font-family="Space Grotesk,sans-serif" font-size="9">Touch dim</text>
-          <text x="183" y="98" fill="var(--accent)" font-family="Space Grotesk,sans-serif" font-size="8">0 – 100%</text>
-        </g>
-      </svg>
+    <!-- Mini stats row -->
+    <div class="hero-stats reveal" style="transition-delay:.26s">
+      <div class="hero-stat">
+        <strong>4,200+</strong>
+        <span>Homes lit</span>
+      </div>
+      <div class="hero-stat-div" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <strong>38%</strong>
+        <span>Energy saved</span>
+      </div>
+      <div class="hero-stat-div" aria-hidden="true"></div>
+      <div class="hero-stat">
+        <strong>4.9★</strong>
+        <span>Customer rating</span>
+      </div>
+    </div>
+
+    <!-- Scroll cue (bottom of left col) -->
+    <div aria-hidden="true" style="display:flex;align-items:center;gap:.6rem;margin-top:auto;padding-top:3rem;opacity:.35">
+      <div style="width:32px;height:1px;background:var(--accent)"></div>
+      <span style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)">Scroll to explore</span>
     </div>
   </div>
 
-  <!-- Scroll cue -->
-  <div aria-hidden="true" style="position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.32">
-    <span style="font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)">Scroll</span>
-    <div style="width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent)"></div>
+  <!-- RIGHT: lamp visual column -->
+  <div class="hero-right" aria-label="LUMINA Arc lamp product illustration">
+    <div class="hero-glow" aria-hidden="true"></div>
+
+    <!-- Floating spec chips -->
+    <div class="spec-chip" style="top:22%;left:6%;animation-delay:0s">
+      <span class="chip-dot"></span>2700K – 5000K tunable
+    </div>
+    <div class="spec-chip" style="top:38%;right:5%;animation-delay:1.2s">
+      <span class="chip-dot"></span>Touch dim · 0 – 100%
+    </div>
+    <div class="spec-chip" style="bottom:26%;left:8%;animation-delay:2.4s">
+      <span class="chip-dot"></span>AI adaptive scenes
+    </div>
+
+    <!-- Large arc lamp SVG -->
+    <div class="hero-lamp">
+      <svg width="360" height="520" viewBox="0 0 360 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer ambient rings -->
+        <ellipse cx="258" cy="88" rx="88" ry="88" fill="var(--accent)" opacity=".045"/>
+        <ellipse cx="258" cy="88" rx="64" ry="64" fill="var(--accent)" opacity=".07"/>
+        <ellipse cx="258" cy="88" rx="44" ry="44" fill="var(--accent)" opacity=".1"/>
+
+        <!-- Light cone pointing down-left -->
+        <path d="M 242 118 L 120 490 L 360 490 Z" fill="var(--accent)" opacity=".035"/>
+        <path d="M 246 115 L 130 485 L 348 485 Z" fill="var(--accent)" opacity=".03"/>
+
+        <!-- Floor shadow/ellipse -->
+        <ellipse cx="230" cy="492" rx="90" ry="12" fill="var(--accent)" opacity=".07"/>
+
+        <!-- Arc stem — thick elegant curve -->
+        <path d="M 80 510 C 80 510 80 260 258 88"
+              stroke="var(--accent)" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+        <!-- Stem highlight -->
+        <path d="M 83 500 C 83 500 83 265 255 92"
+              stroke="white" stroke-width="1.5" stroke-linecap="round" fill="none" opacity=".18"/>
+
+        <!-- Lamp head: outer shell -->
+        <circle cx="258" cy="88" r="34" fill="var(--accent)" opacity=".95"/>
+        <!-- Lamp head: inner bright -->
+        <circle cx="258" cy="88" r="20" fill="var(--accent-dim)" opacity=".9"/>
+        <!-- Lamp head: core bulb -->
+        <circle cx="258" cy="88" r="10" fill="white" opacity=".75"/>
+        <!-- Specular highlight -->
+        <circle cx="252" cy="82" r="4" fill="white" opacity=".5"/>
+
+        <!-- Base foot -->
+        <rect x="48" y="506" width="64" height="10" rx="5" fill="var(--accent)" opacity=".55"/>
+        <rect x="40" y="516" width="80" height="6" rx="3" fill="var(--accent)" opacity=".3"/>
+        <ellipse cx="80" cy="522" rx="42" ry="5" fill="var(--accent)" opacity=".12"/>
+
+        <!-- Dimension tick marks (design detail) -->
+        <line x1="300" y1="88" x2="316" y2="88" stroke="var(--muted)" stroke-width=".8" opacity=".4"/>
+        <line x1="316" y1="88" x2="316" y2="200" stroke="var(--muted)" stroke-width=".8" stroke-dasharray="3 4" opacity=".25"/>
+        <line x1="308" y1="200" x2="324" y2="200" stroke="var(--muted)" stroke-width=".8" opacity=".4"/>
+      </svg>
+    </div>
+
+    <!-- Ghost "LUMINA" watermark inside right col -->
+    <div aria-hidden="true" style="position:absolute;bottom:0;left:0;right:0;overflow:hidden;pointer-events:none">
+      <div style="font-family:'Syne',sans-serif;font-size:clamp(3rem,11vw,9rem);font-weight:800;letter-spacing:-.05em;text-align:center;color:var(--text);opacity:.03;white-space:nowrap;line-height:1">LUMINA</div>
+    </div>
   </div>
 </section>
 
