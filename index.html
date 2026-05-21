@@ -510,8 +510,8 @@
       <span class="pill-dot"></span>Smart Lighting · Now Available
     </div>
 
-    <h1 id="hero-heading" class="reveal"
-        style="font-size:clamp(2.8rem,5.5vw,6rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:1.5rem;max-width:580px">
+    <h1 id="hero-heading"
+        style="font-size:clamp(2.8rem,5.5vw,6rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;margin-bottom:1.5rem;max-width:580px;opacity:0">
       Light that<br/>
       <em style="font-style:normal;color:var(--accent)">feels alive.</em>
     </h1>
@@ -996,8 +996,12 @@
   document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
 
   /* ── 4. Hero GSAP entrance ──────────────────────────────── */
+  /* h1 has inline opacity:0; GSAP animates it to 1 then clears inline style */
   if (!prefersReduced) {
-    gsap.from('#hero-heading', { opacity: 0, y: 55, duration: 1.1, ease: 'power3.out', delay: 0.2 });
+    gsap.to('#hero-heading', { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out', delay: 0.25,
+      onComplete() { document.getElementById('hero-heading').style.opacity = ''; } });
+  } else {
+    document.getElementById('hero-heading').style.opacity = '';
   }
 
   /* ── 5. Floating dust specks ────────────────────────────── */
